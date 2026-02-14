@@ -1,0 +1,148 @@
+/* Fonts are already imported in HTML */
+
+/* BODY */
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    background: #fdf6e3 url('https://i.imgur.com/0y0d0cF.jpg') center/cover no-repeat; /* subtle parchment texture */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #3a0f0f;
+    overflow-x: hidden;
+}
+
+/* Love Letter Container */
+.container {
+    background: rgba(255, 250, 230, 0.95); /* soft parchment overlay */
+    max-width: 600px;
+    width: 100%;
+    padding: 50px 40px;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: candleGlow 3s infinite alternate;
+}
+
+/* Candle Glow Animation */
+@keyframes candleGlow {
+    0% { box-shadow: 0 0 30px rgba(255,180,120,0.4); }
+    100% { box-shadow: 0 0 50px rgba(255,200,140,0.6); }
+}
+
+/* Subtle paper texture effect */
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.02),
+        rgba(0,0,0,0.02) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    pointer-events: none;
+}
+
+/* Image */
+img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #9a031e;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Headings */
+h1, h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    margin: 15px 0;
+    color: #9a031e;
+    letter-spacing: 2px;
+}
+
+/* Paragraph */
+p {
+    font-size: 22px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+/* Buttons */
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    font-family: 'Cormorant Garamond', serif;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Yes Button */
+.yes-btn {
+    background-color: #9a031e;
+    color: white;
+}
+.yes-btn:hover {
+    background-color: #5f0f40;
+    transform: scale(1.1);
+}
+
+/* No Button */
+.no-btn {
+    background-color: transparent;
+    border: 2px solid #9a031e;
+    color: #9a031e;
+}
+.no-btn:hover {
+    background-color: #9a031e;
+    color: white;
+}
+
+/* Response text */
+#response {
+    font-size: 24px;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+/* Floating hearts animation */
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .container {
+        padding: 35px 20px;
+    }
+
+    h1, h2 {
+        font-size: 34px;
+    }
+
+    p {
+        font-size: 18px;
+    }
+
+    img {
+        width: 140px;
+        height: 140px;
+    }
+
+    button {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+}

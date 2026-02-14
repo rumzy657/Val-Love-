@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine ❤️</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <img src="her.jpg" alt="Her Picture">
+
+    <h1>Happy Valentine’s Day ❤️</h1>
+
+    <p>
+        From the moment you came into my life, something shifted quietly and beautifully.<br>
+        You make ordinary days feel meaningful, and simple moments unforgettable.<br><br>
+
+        Your smile softens my hardest days.<br>
+        Your presence brings a peace I never knew I needed.<br><br>
+
+        Loving you isn’t loud or chaotic.<br>
+        It feels steady. Intentional. Real.<br><br>
+
+        We never had a dramatic “will you be mine” moment.<br>
+        It just… happened — from weird best friends to something neither of us planned, but both of us felt.<br><br>
+
+        So today, not because I have to, but because I want to —<br>
+        Will you officially be my girlfriend?<br>
+        Not by chance, not by circumstance, but because I choose you intentionally, proudly, completely.<br><br>
+
+        Happy Valentine’s Day ❤️
+    </p>
+
+    <h2>Will you be my Valentine? 😌</h2>
+
+    <button class="yes-btn" onclick="answerYes()">Yes ❤️</button>
+    <button class="no-btn" id="noBtn">No 😭</button>
+
+    <p id="response"></p>
+
+</div>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="Alex Warren - Ordinary (Official Video).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    /* ===== MUSIC ===== */
+    const music = document.getElementById("bgMusic");
+
+    function playMusic() {
+        music.volume = 0;
+        music.play().catch(() => {}); // in case browser blocks
+        let fade = setInterval(() => {
+            if (music.volume < 1) {
+                music.volume += 0.05;
+            } else {
+                clearInterval(fade);
+            }
+        }, 200);
+        document.body.removeEventListener("click", playMusic);
+    }
+
+    document.body.addEventListener("click", playMusic);
+
+    /* ===== NO BUTTON RUNAWAY ===== */
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", function() {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    /* ===== YES BUTTON CONFETTI ===== */
+    const response = document.getElementById("response");
+    function answerYes() {
+        response.innerText = "You just made me the happiest person alive 😍💖";
+        launchConfetti();
+    }
+
+    function launchConfetti() {
+        for (let i = 0; i < 100; i++) {
+            let confetti = document.createElement("div");
+            confetti.style.position = "fixed";
+            confetti.style.width = "10px";
+            confetti.style.height = "10px";
+            confetti.style.backgroundColor = randomColor();
+            confetti.style.top = "-10px";
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.opacity = Math.random();
+            confetti.style.transition = "3s linear";
+            document.body.appendChild(confetti);
+            setTimeout(() => { confetti.style.top = window.innerHeight + "px"; }, 10);
+            setTimeout(() => { confetti.remove(); }, 3000);
+        }
+    }
+
+    function randomColor() {
+        const colors = ["#ff4d6d", "#ff99c8", "#cdb4db", "#b5ead7"];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    /* ===== FLOATING HEARTS ===== */
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        heart.style.animation = "floatUp 4s linear";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 4000);
+    }, 800);
+</script>
+
+<style>
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+
+</body>
+</html>
+
